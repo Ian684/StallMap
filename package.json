@@ -1,0 +1,17 @@
+{
+  "name": "stallmap",
+  "version": "1.0.0",
+  "description": "FPGA stream buffer sizing and backpressure replay",
+  "main": "core.js",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "rtl": "node tests/rtl.js",
+    "demo": "node cli.js examples/vision.json build"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@yowasp/yosys": "0.71.188-dev.1267"
+  },
+  "private": true
+}

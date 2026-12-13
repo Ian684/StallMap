@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>StallMap • FPGA stream lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f5f8;
+      color: #202339;
+      font:
+        14px/1.55 "Segoe UI",
+        "Microsoft JhengHei",
+        sans-serif;
+    }
+    main,
+    header > div {
+      max-width: 1220px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    header {
+      background: #17192b;
+      color: white;
+    }
+    header > div,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header > div {
+      min-height: 74px;
+      padding-block: 12px;
+    }
+    strong {
+      font-size: 24px;
+      letter-spacing: -1px;
+    }
+    strong b {
+      color: #ff8460;
+    }
+    header span {
+      color: #babacd;
+      margin-left: 15px;
+      letter-spacing: 1px;
+    }
+    button,
+    select,
+    .btn {
+      background: white;
+      font: inherit;
+      color: inherit;
+      padding: 8px 15px;
+      border: 1px solid #d9dbea;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-block;
+    }
+    header button {
+      background: #2b2c45;
+      border-color: #45465d;
+    }
+    .hot {
+      background: #ff8058;
+      color: #1c1f32;
+      border-color: #ff8058;
+      font-weight: 700;
+    }
+    button:hover,
+    .btn:hover {
+      border-color: #775be1;
+      box-shadow: 0 1px 5px #0001;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 28px;
+      letter-spacing: -0.6px;
+    }
+    h2 {
+      font-size: 17px;
+    }
+    small,
+    .muted {
+      font-size: 13px;
+      color: #66708b;
+    }
+    main {
+      padding-block: 25px;
+    }
+    section,
+    details {
+      background: white;
+      border: 1px solid #e1e3eb;
+      border-radius: 13px;
+      padding: 19px 22px;
+      margin-top: 16px;
+      min-width: 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    #cards,
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    #cards section:first-child {
+      background: #262943;
+      color: white;
+    }
+    #cards section:first-child small {
+      color: #c3c6db;
+    }
+    .num {
+      font:
+        600 32px/1.6 Consolas,
+        monospace;
+      letter-spacing: -1px;
+    }
+    .chip {
+      background: #eeeafd;
+      color: #6144bb;
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 13px;
+    }
+    .grid {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .flow {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      overflow: auto;
+      padding: 18px 0;
+    }
+    .stage {
+      background: #f3f4fa;
+      padding: 12px;
+      border-radius: 9px;
+      border-left: 4px solid #6353cb;
+      min-width: 123px;
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+    .fifo {
+      min-width: 82px;
+      text-align: center;
+      color: #5d5d78;
+      font: 13px Consolas;
+    }
+    .track {
+      background: #e8eaf3;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 7px 0;
+      height: 10px;
+    }
+    .track div {
+      height: 100%;
+      background: #7259db;
+    }
+    .stage b {
+      font-size: 16px;
+    }
+    .warn {
+      color: #b84b27;
+    }
+    .warn.track div {
+      background: #fa8058;
+    }
+    .range {
+      width: 100%;
+      accent-color: #6648cb;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+    .scroll {
+      overflow: auto;
+      max-height: 318px;
+      margin-top: 10px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      white-space: nowrap;
+      font:
+        14px Consolas,
+        monospace;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 9px;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background: #f5f6fa;
+      color: #575d78;
+      position: sticky;
+      top: 0;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    tr.active,
+    tr:hover {
+      background: #efecff;
+      color: #6343cf;
+    }
+    td button {
+      padding: 2px 7px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 320px;
+      border: 1px solid #daddea;
+      background: #fafbff;
+      border-radius: 6px;
+      padding: 12px;
+      font: 14px Consolas;
+    }
+    #chart svg {
+      width: 100%;
+      display: block;
+    }
+    #wave {
+      width: 100%;
+      display: block;
+      margin-top: 12px;
+      cursor: crosshair;
+    }
+    #err {
+      color: #ab3119;
+    }
+    #config {
+      display: none;
+    }
+    #config.show {
+      display: block;
+    }
+    nav {
+      justify-content: flex-start;
+      gap: 7px;
+    }
+    footer {
+      padding: 22px 0;
+      color: #636880;
+    }
+    .legend {
+      color: #7058ca;
+    }
+    #project {
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+    #test {
+      max-width: 100%;
+    }
+    input[type="checkbox"] {
+      accent-color: #6853ca;
+    }
+    @media (max-width: 900px) {
+      .grid {
+        display: block;
+      }
+      #cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      header span {
+        display: none;
+      }
+      main {
+        padding: 16px;
+      }
+      .num {
+        font-size: 24px;
+      }
+      section {
+        padding: 13px;
+      }
+      #cards {
+        gap: 8px;
+      }
+      #cards section {
+        padding: 10px;
+      }
+      .num {
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      button,
+      .btn {
+        padding: 7px 10px;
+      }
+      #cards small {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <div>
+        <strong><b>▟▚</b> StallMap</strong><span>FPGA / STREAM LAB</span>
+      </div>
+      <nav>
+        <button id="edit">編輯模型</button><button id="csv">匯出 CSV</button
+        ><button id="rtl" class="hot">下載 RTL ↓</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="config">
+      <div class="row">
+        <h2>模型設定</h2>
+        <nav>
+          <label class="btn"
+            >開啟 JSON<input
+              hidden
+              id="load"
+              type="file"
+              accept=".json" /></label
+          ><label class="btn"
+            >匯入週期 CSV<input
+              hidden
+              id="trace"
+              type="file"
+              accept=".csv" /></label
+          ><button id="save">儲存設定</button
+          ><button id="reset">還原範例</button
+          ><button id="run" class="hot">重新搜尋</button>
+        </nav>
+      </div>
+      <p>
+        budget 是所有 FIFO 可用的總字數。allow 依核心順序設定，1 允許接收，0
+        暫停接收。ready 是下游接收訊號，各序列從第 0 拍循環。匯入 CSV
+        會取代草稿中的情境。
+      </p>
+      <textarea id="source" spellcheck="false"></textarea>
+      <p id="err" role="alert"></p>
+    </section>
+    <div class="row" style="margin-top: 12px">
+      <div id="project">
+        <h1 id="name"></h1>
+        <p class="muted" id="meta"></p>
+      </div>
+      <div>
+        <small>FIFO 預算　</small><b id="words"></b
+        ><input
+          class="range"
+          type="range"
+          id="budget"
+          aria-label="資料字預算"
+        />
+      </div>
+    </div>
+    <div id="cards"></div>
+    <section>
+      <div class="row">
+        <h2>串流管線　<span id="state" class="chip"></span></h2>
+        <nav>
+          <button id="base">最小配置</button><button id="equal">最佳等深</button
+          ><button id="best">推薦配置</button
+          ><select id="test" aria-label="情境"></select>
+        </nav>
+      </div>
+      <div class="flow" id="flow"></div>
+      <div class="row">
+        <p id="reason"></p>
+        <small id="timing"></small>
+      </div>
+    </section>
+    <section style="padding-block: 13px">
+      <div class="row">
+        <b>單獨縮小一級的影響</b>
+        <nav id="cost"></nav>
+        <small>其餘深度固定，點選比較最慢情境</small>
+      </div>
+    </section>
+    <div class="grid">
+      <section>
+        <div class="row">
+          <h2>FIFO 佔用率</h2>
+          <small
+            ><span class="legend">■ 已使用</span>　<span class="warn"
+              >■ 已滿</span
+            >　■ 下游暫停</small
+          >
+        </div>
+        <canvas id="wave" height="165"></canvas>
+        <input
+          type="range"
+          id="cursor"
+          min="0"
+          value="0"
+          class="range"
+          aria-label="週期"
+        />
+        <div class="row">
+          <nav>
+            <button id="prev">‹</button><button id="next">›</button
+            ><button id="stall">下一次阻塞</button>
+          </nav>
+          <b id="tick"></b>
+        </div>
+        <p id="info" style="margin-top: 10px"></p>
+        <small id="limits"></small>
+      </section>
+      <section>
+        <div class="row">
+          <h2>記憶體與最慢情境</h2>
+          <small>越靠左下越好</small>
+        </div>
+        <div id="chart"></div>
+        <p class="muted">
+          點選紫色折線上的配置，查看增加記憶體能省下多少週期。
+        </p>
+      </section>
+    </div>
+    <section>
+      <div class="row">
+        <h2>配置比較</h2>
+        <label
+          ><input type="checkbox" checked id="front" /> 只看 Pareto
+          代表配置</label
+        >
+      </div>
+      <div id="table" class="scroll"></div>
+    </section>
+    <footer>
+      StallMap
+      1.0　·　單時脈、固定資料寬度、每筆輸入對應一筆輸出。週期與時間均為模型估算，下載的
+      RTL 會傳遞原始資料，運算由你的核心實作。
+    </footer>
+  </main>
+  <script>
+    /*BUNDLE*/
+  </script>
+</html>

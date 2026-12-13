@@ -1,0 +1,181 @@
+{
+  "baseline": {
+    "depths": [
+      1,
+      1,
+      1
+    ],
+    "words": 3,
+    "times": [
+      1028,
+      1422,
+      522
+    ],
+    "worst": 1422,
+    "total": 2972,
+    "front": true
+  },
+  "equal": {
+    "depths": [
+      6,
+      6,
+      6
+    ],
+    "words": 18,
+    "times": [
+      782,
+      929,
+      522
+    ],
+    "worst": 929,
+    "total": 2233,
+    "front": false
+  },
+  "selected": {
+    "depths": [
+      1,
+      4,
+      12
+    ],
+    "words": 17,
+    "times": [
+      782,
+      791,
+      522
+    ],
+    "worst": 791,
+    "total": 2095,
+    "front": true
+  },
+  "sensitivity": [
+    {
+      "depth": 1,
+      "lower": null,
+      "higher": {
+        "depth": 2,
+        "cycles": 0
+      }
+    },
+    {
+      "depth": 4,
+      "lower": {
+        "depth": 3,
+        "cycles": 60
+      },
+      "higher": null
+    },
+    {
+      "depth": 12,
+      "lower": {
+        "depth": 8,
+        "cycles": 100
+      },
+      "higher": null
+    }
+  ],
+  "configurations": 245,
+  "cases": [
+    {
+      "name": "Tiles",
+      "cycles": 782,
+      "peak": [
+        1,
+        4,
+        5
+      ],
+      "full": [
+        512,
+        224,
+        0
+      ],
+      "blocked": [
+        0,
+        160,
+        0,
+        258
+      ],
+      "starved": [
+        0,
+        110,
+        14,
+        12
+      ],
+      "sinkStalls": 258,
+      "mean": 16.94140625,
+      "max": 22,
+      "area": [
+        512,
+        1632,
+        2528
+      ]
+    },
+    {
+      "name": "DMA bursts",
+      "cycles": 791,
+      "peak": [
+        1,
+        4,
+        11
+      ],
+      "full": [
+        512,
+        295,
+        0
+      ],
+      "blocked": [
+        0,
+        0,
+        0,
+        261
+      ],
+      "starved": [
+        0,
+        279,
+        16,
+        18
+      ],
+      "sinkStalls": 261,
+      "mean": 21.2265625,
+      "max": 31,
+      "area": [
+        512,
+        2040,
+        4471
+      ]
+    },
+    {
+      "name": "Aligned",
+      "cycles": 522,
+      "peak": [
+        1,
+        1,
+        1
+      ],
+      "full": [
+        512,
+        0,
+        0
+      ],
+      "blocked": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "starved": [
+        0,
+        10,
+        10,
+        10
+      ],
+      "sinkStalls": 0,
+      "mean": 10,
+      "max": 10,
+      "area": [
+        512,
+        512,
+        512
+      ]
+    }
+  ]
+}

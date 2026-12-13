@@ -1,0 +1,41 @@
+Local Windows x64 / Node.js 26.13.1 / G++ 10.3 / Python 3.12
+Node tests 12 passed. Reference output reproduced byte for byte.
+
+node tests/rtl.js
+[93mWarning: [0m[1m[34mDesign contains feedback wires, which require delta cycles during evaluation.
+depths [ 1, 4, 12 ] ice40 cells {
+  '$scopeinfo': 7,
+  SB_CARRY: 10,
+  SB_DFF: 37,
+  SB_DFFE: 385,
+  SB_DFFESR: 27,
+  SB_DFFSR: 4,
+  SB_LUT4: 211,
+  SB_RAM40_4K: 2
+}
+depths [ 1, 1, 1 ] ice40 cells {
+  '$scopeinfo': 7,
+  SB_DFFE: 320,
+  SB_DFFESR: 10,
+  SB_DFFSR: 4,
+  SB_LUT4: 38
+}
+[93mWarning: [0m[1m[34mDesign contains feedback wires, which require delta cycles during evaluation.
+depths [ 3, 5, 7 ] ice40 cells {
+  '$scopeinfo': 7,
+  SB_CARRY: 4,
+  SB_DFF: 36,
+  SB_DFFE: 481,
+  SB_DFFESR: 33,
+  SB_DFFSR: 3,
+  SB_LUT4: 286,
+  SB_RAM40_4K: 2
+}
+782 cycles matched
+791 cycles matched
+522 cycles matched
+1028 cycles matched
+1422 cycles matched
+522 cycles matched
+1788 cycles matched
+Negative control detected
