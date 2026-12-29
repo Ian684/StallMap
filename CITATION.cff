@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or design in research or projects, please cite it as below."
+title: "StallMap: FPGA Streaming Pipeline and FIFO Sizing Optimizer"
+authors:
+  - alias: Ian684
+    name: "ian ka"
+version: "1.0.0"
+date-released: 2026-12-29
+license: MIT
+repository-code: "https://github.com/Ian684/StallMap"
+keywords:
+  - fpga
+  - pipeline
+  - fifo
+  - backpressure
+  - systemverilog
