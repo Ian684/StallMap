@@ -20,7 +20,7 @@ The example sends 512 beats through four stages. You have 18 words of FIFO stora
 
 The asymmetric plan saves **138 cycles** versus the best equal-depth plan with one fewer word. Click **Q3** to shrink just the last queue from 12 to 8. The worst case grows by 100 cycles. Shrinking Q2 from 4 to 3 costs 60 cycles. The first queue often looks full yet it can read and write on the same edge. Its occupancy alone is a poor guide to sizing.
 
-These results describe synthetic traffic at fixed timing. They measure simulated batch completion cycles, with no board measurements or guaranteed clock rate. There is no improvement for aligned traffic.
+These results describe synthetic traffic at fixed timing. They measure simulated batch completion cycles, not physical-board timing or a guaranteed clock rate. There is no improvement for aligned traffic.
 
 ## Reproduce or change the experiment
 
@@ -60,7 +60,7 @@ Use 1–65,536 beats, 1–512 bits per word, 1–2,000 MHz, latency and II in 1�
 
 `sm_fifo` is the reusable single-clock ready/valid buffer. Instantiate it with parameters `W` and `D`. Connect `din, iv, ir` upstream and `dout, ov, ory` downstream. Assert active-high synchronous `rst` for at least one rising edge to empty the queue. Only inspect the payload when valid. Hold upstream payload stable until transfer. The combinational ready chain needs timing review in long pipelines.
 
-`stallmap` connects FIFOs to identity timing stages, with bit i of `en` controlling admission to stage i. Replace `sm_stage` instances with your own kernels for integration. The generated design passes payloads through unchanged. There is no vision filter implementation or board bitstream in this project.
+`stallmap` connects FIFOs to identity timing stages, with bit i of `en` controlling admission to stage i. Replace `sm_stage` instances with your own kernels for integration. The generated design passes payloads through unchanged. There is no vision filter implementation or checked-in board bitstream. PYNQ-Z2 and PYNQ-ZU build scripts and the scope and results of their on-board smoke tests are in [board verification](docs/board-verification.md).
 
 To check RTL, use Python 3.12 and G++ with C++17. Set `PYTHON` or `CXX` to override the executable names.
 
