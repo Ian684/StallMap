@@ -8,8 +8,9 @@ create_project -force stallmap_pynqzu $build_dir/vivado -part xczu5eg-sfvc784-1-
 set_property board_part tul.com.tw:pynqzu:part0:1.1 [current_project]
 add_files [file join $repo_dir reference stallmap.sv]
 add_files [file join $script_dir stallmap_axi_lite.v]
+set_property file_type SystemVerilog [get_files *stallmap.sv]
+set_property source_mgmt_mode None [current_project]
 set_property top stallmap_axi_lite [current_fileset]
-update_compile_order -fileset sources_1
 
 ipx::package_project -root_dir $build_dir/ip -vendor user.org -library user -taxonomy /UserIP -import_files -set_current false
 
